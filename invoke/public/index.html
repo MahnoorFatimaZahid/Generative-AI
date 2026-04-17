@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grok Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="app-shell">
+    <section class="card">
+      <header class="card-header">
+        <p class="kicker">AI Test Console</p>
+        <h1>Grok Playground</h1>
+        <p class="subtitle">Send a prompt to your backend and inspect the response instantly.</p>
+      </header>
+
+      <form id="grokForm" class="form-grid">
+        <label class="field">
+          <span>Model</span>
+          <input id="model" name="model" type="text" value="auto" placeholder="auto" />
+        </label>
+
+        <label class="field">
+          <span>Temperature</span>
+          <input id="temperature" name="temperature" type="number" min="0" max="2" step="0.1" value="0.7" />
+        </label>
+
+        <label class="field field-full">
+          <span>Prompt</span>
+          <textarea id="prompt" name="prompt" rows="7" placeholder="Ask Grok something..." required></textarea>
+        </label>
+
+        <div class="actions field-full">
+          <button id="submitBtn" type="submit">Run Prompt</button>
+          <span id="status" class="status">Idle</span>
+        </div>
+      </form>
+
+      <section class="output-wrap">
+        <div class="output-title">Response</div>
+        <pre id="output" class="output">No response yet.</pre>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
