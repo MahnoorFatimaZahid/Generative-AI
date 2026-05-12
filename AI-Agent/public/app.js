@@ -5,6 +5,9 @@ const outputEl = document.getElementById('output');
 const promptEl = document.getElementById('prompt');
 const modelEl = document.getElementById('model');
 const temperatureEl = document.getElementById('temperature');
+const topPEl = document.getElementById('topP');
+const maxTokensEl = document.getElementById('maxTokens');
+const systemPromptEl = document.getElementById('systemPrompt');
 
 function setStatus(text, mode = '') {
   statusEl.textContent = text;
@@ -17,6 +20,10 @@ form.addEventListener('submit', async (event) => {
   const prompt = promptEl.value.trim();
   const model = modelEl.value.trim();
   const temperature = Number(temperatureEl.value);
+  const topP = Number(topPEl.value);
+  const maxTokensValue = maxTokensEl.value.trim();
+  const systemPrompt = systemPromptEl.value.trim();
+  const maxTokens = maxTokensValue ? Number(maxTokensValue) : undefined;
 
   if (!prompt) {
     setStatus('Prompt required', 'err');
@@ -37,6 +44,9 @@ form.addEventListener('submit', async (event) => {
         prompt,
         model,
         temperature,
+        topP,
+        maxTokens,
+        systemPrompt,
       }),
     });
 

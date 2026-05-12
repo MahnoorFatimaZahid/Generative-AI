@@ -13,6 +13,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "better-sqlite3": "^9.0.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "grok-sdk": "^0.0.1-security"

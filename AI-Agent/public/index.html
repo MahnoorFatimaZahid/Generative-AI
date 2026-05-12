@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grok Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Grok Chat</h1>
+        <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+      </div>
+      <div class="conversations-list" id="conversationsList">
+        <!-- Conversations will be added here -->
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-main">
+      <div class="chat-header" id="chatHeader">
+        <h2 id="chatTitle">Start a new conversation</h2>
+      </div>
+
+      <div class="messages-container" id="messagesContainer">
+        <div class="welcome-message">
+          <h3>Welcome to Grok Chat</h3>
+          <p>Start a new conversation or select one from the sidebar to begin.</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <form id="chatForm" class="chat-form">
+          <div class="input-group">
+            <textarea
+              id="messageInput"
+              class="message-input"
+              placeholder="Type your message here..."
+              rows="3"
+              disabled
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn" disabled>Send</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/chat.js"></script>
+</body>
+</html>
